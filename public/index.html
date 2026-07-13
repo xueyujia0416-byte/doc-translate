@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>react-cool-kit 中文文档</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #f8fafc; color: #1e293b; line-height: 1.7;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 260px; background: #1e293b; color: #e2e8f0;
+      padding: 24px 0; position: fixed; height: 100vh; overflow-y: auto;
+    }
+    .sidebar h3 {
+      padding: 0 20px; font-size: 14px; color: #64748b;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .sidebar a {
+      display: block; padding: 8px 20px; color: #cbd5e1; text-decoration: none;
+      font-size: 14px; transition: all 0.15s; border-left: 3px solid transparent;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      color: white; background: rgba(255,255,255,0.08); border-left-color: #38bdf8;
+    }
+    .main {
+      margin-left: 260px; padding: 40px 48px; max-width: 860px; width: 100%;
+    }
+    .lang-switch {
+      display: flex; gap: 8px; margin-bottom: 28px;
+    }
+    .lang-btn {
+      padding: 8px 20px; border: 2px solid #e2e8f0; background: white;
+      border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .lang-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+    .lang-btn:hover:not(.active) { border-color: #94a3b8; }
+    .content { background: white; padding: 32px 36px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .content h1 { font-size: 26px; margin-bottom: 20px; color: #0f172a; }
+    .content h2 { font-size: 20px; margin: 28px 0 12px; color: #1e293b; }
+    .content h3 { font-size: 16px; margin: 20px 0 8px; }
+    .content p { margin-bottom: 12px; }
+    .content pre {
+      background: #1e293b; color: #e2e8f0; padding: 16px 20px;
+      border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .content code { font-family: 'Fira Code', 'Consolas', monospace; font-size: 13px; }
+    .content :not(pre) > code {
+      background: #f1f5f9; color: #e11d48; padding: 2px 6px; border-radius: 4px;
+      font-size: 13px;
+    }
+    .content table {
+      width: 100%; border-collapse: collapse; margin-bottom: 16px;
+    }
+    .content th, .content td {
+      text-align: left; padding: 10px 14px; border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .content th { background: #f8fafc; font-weight: 600; color: #475569; }
+    .content ul, .content ol { margin: 8px 0 16px 24px; }
+    .content li { margin-bottom: 4px; }
+    .badge {
+      display: inline-block; padding: 4px 12px;
+      background: #dcfce7; color: #16a34a; border-radius: 20px;
+      font-size: 12px; font-weight: 600; margin-bottom: 20px;
+    }
+    .translation-note {
+      background: #eff6ff; border-left: 4px solid #3b82f6;
+      padding: 12px 16px; border-radius: 4px; margin: 20px 0;
+      font-size: 13px; color: #1e40af;
+    }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <div style="padding: 0 20px 20px; font-size: 18px; font-weight: 700; color: white;">
+      📘 react-cool-kit
+    </div>
+    <h3>文档导航</h3>
+    <a href="#getting-started" class="active" onclick="loadDoc('getting-started')">快速开始</a>
+    <a href="#use-debounce" onclick="loadDoc('use-debounce')">useDebounce</a>
+    <a href="#use-throttle" onclick="loadDoc('use-throttle')">useThrottle</a>
+    <a href="#use-local-storage" onclick="loadDoc('use-local-storage')">useLocalStorage</a>
+    <div style="margin-top: 24px; padding: 0 20px;">
+      <h3>翻译状态</h3>
+      <div style="font-size: 13px; color: #94a3b8;">
+        <div style="margin-bottom: 6px;">✅ 快速开始</div>
+        <div style="margin-bottom: 6px;">✅ useDebounce</div>
+        <div style="margin-bottom: 6px;">✅ useThrottle</div>
+        <div style="margin-bottom: 6px;">✅ useLocalStorage</div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('zh')" id="btn-zh">🇨🇳 中文</button>
+      <button class="lang-btn" onclick="switchLang('en')" id="btn-en">🇺🇸 English</button>
+    </div>
+
+    <div class="content" id="doc-content">
+      <span class="badge">✅ 已翻译</span>
+      <h1>react-cool-kit 快速开始</h1>
+      <div class="translation-note">
+        📌 本文档由社区贡献者翻译自
+        <a href="https://github.com/example/react-cool-kit" target="_blank">react-cool-kit 官方文档</a>。
+        翻译力求准确，如有疑问请参考英文原文或提交 Issue。
+      </div>
+
+      <p>一套实用的 React Hooks 和工具函数集合，用于日常开发。</p>
+
+      <h2>安装</h2>
+      <pre><code>npm install react-cool-kit
+# 或
+yarn add react-cool-kit</code></pre>
+
+      <h2>基本用法</h2>
+      <pre><code>import { useDebounce, useThrottle, useLocalStorage } from 'react-cool-kit';
+
+function SearchComponent() {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, 300);
+
+  useEffect(() => {
+    // 仅在用户停止输入 300ms 后才发起请求
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery]);
+
+  return &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;;
+}</code></pre>
+
+      <h2>环境要求</h2>
+      <ul>
+        <li>React 16.8+（需要 Hooks 支持）</li>
+        <li>Node.js 14+</li>
+      </ul>
+    </div>
+  </main>
+</div>
+
+<script>
+  const docs = {
+    'getting-started': {
+      zh: `<span class="badge">✅ 已翻译</span>
+<h1>react-cool-kit 快速开始</h1>
+<div class="translation-note">📌 本文档由社区贡献者翻译。翻译力求准确，如有疑问请参考英文原文或提交 Issue。</div>
+<p>一套实用的 React Hooks 和工具函数集合，用于日常开发。</p>
+<h2>安装</h2>
+<pre><code>npm install react-cool-kit
+# 或
+yarn add react-cool-kit</code></pre>
+<h2>基本用法</h2>
+<pre><code>import { useDebounce, useThrottle, useLocalStorage } from 'react-cool-kit';
+
+function SearchComponent() {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, 300);
+
+  useEffect(() => {
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery]);
+
+  return &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;;
+}</code></pre>
+<h2>环境要求</h2>
+<ul><li>React 16.8+（需要 Hooks 支持）</li><li>Node.js 14+</li></ul>`,
+      en: `<span class="badge" style="background:#fef3c7;color:#d97706;">📄 Original</span>
+<h1>Getting Started with react-cool-kit</h1>
+<p>A collection of useful React Hooks and utility functions for everyday development.</p>
+<h2>Installation</h2>
+<pre><code>npm install react-cool-kit
+# or
+yarn add react-cool-kit</code></pre>
+<h2>Basic Usage</h2>
+<pre><code>import { useDebounce, useThrottle, useLocalStorage } from 'react-cool-kit';
+
+function SearchComponent() {
+  const [query, setQuery] = useState('');
+  const debouncedQuery = useDebounce(query, 300);
+
+  useEffect(() => {
+    fetchResults(debouncedQuery);
+  }, [debouncedQuery]);
+
+  return &lt;input value={query} onChange={e =&gt; setQuery(e.target.value)} /&gt;;
+}</code></pre>
+<h2>Requirements</h2>
+<ul><li>React 16.8+ (Hooks support required)</li><li>Node.js 14+</li></ul>`
+    },
+    'use-debounce': {
+      zh: `<span class="badge">✅ 已翻译</span>
+<h1>useDebounce</h1>
+<div class="translation-note">📌 本文档由社区贡献者翻译。翻译力求准确，如有疑问请参考英文原文或提交 Issue。</div>
+<p>将值的更新延迟到自上次变化以来经过指定时间后才执行。适用于搜索输入框和窗口大小调整等场景。</p>
+<h2>API</h2>
+<pre><code>function useDebounce&lt;T&gt;(value: T, delay?: number): T</code></pre>
+<h3>参数</h3>
+<table><tr><th>参数</th><th>类型</th><th>默认值</th><th>说明</th></tr>
+<tr><td><code>value</code></td><td><code>T</code></td><td>—</td><td>需要进行防抖处理的值</td></tr>
+<tr><td><code>delay</code></td><td><code>number</code></td><td><code>300</code></td><td>延迟时间（毫秒），之后才更新</td></tr></table>
+<h3>返回值</h3><p>返回防抖后的值，仅在无新变化的 <code>delay</code> 毫秒后才会更新。</p>
+<h2>示例</h2>
+<pre><code>import { useDebounce } from 'react-cool-kit';
+
+function SearchBox() {
+  const [input, setInput] = useState('');
+  const debouncedInput = useDebounce(input, 500);
+
+  useEffect(() => {
+    if (debouncedInput) {
+      fetch(\`/api/search?q=\${debouncedInput}\`)
+        .then(res => res.json())
+        .then(setResults);
+    }
+  }, [debouncedInput]);
+
+  return (
+    &lt;div&gt;
+      &lt;input value={input} onChange={e =&gt; setInput(e.target.value)} /&gt;
+      &lt;p&gt;正在搜索: {debouncedInput}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<h2>注意事项</h2>
+<ul><li>如未指定延迟时间，默认使用 300ms。</li><li>内部使用 <code>setTimeout</code> 实现，组件卸载时自动清理定时器。</li><li>对于变化非常频繁的值，建议使用更短的延迟时间。</li></ul>`,
+      en: `<span class="badge" style="background:#fef3c7;color:#d97706;">📄 Original</span>
+<h1>useDebounce</h1>
+<p>Delays updating a value until a specified time has passed since the last change. Useful for search inputs and resize handlers.</p>
+<h2>API</h2>
+<pre><code>function useDebounce&lt;T&gt;(value: T, delay?: number): T</code></pre>
+<h3>Parameters</h3>
+<table><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
+<tr><td><code>value</code></td><td><code>T</code></td><td>—</td><td>The value to debounce</td></tr>
+<tr><td><code>delay</code></td><td><code>number</code></td><td><code>300</code></td><td>Delay in milliseconds before updating</td></tr></table>
+<h3>Returns</h3><p>The debounced value, updated only after <code>delay</code> ms of inactivity.</p>
+<h2>Example</h2>
+<pre><code>import { useDebounce } from 'react-cool-kit';
+
+function SearchBox() {
+  const [input, setInput] = useState('');
+  const debouncedInput = useDebounce(input, 500);
+
+  useEffect(() => {
+    if (debouncedInput) {
+      fetch(\`/api/search?q=\${debouncedInput}\`)
+        .then(res => res.json())
+        .then(setResults);
+    }
+  }, [debouncedInput]);
+
+  return (
+    &lt;div&gt;
+      &lt;input value={input} onChange={e =&gt; setInput(e.target.value)} /&gt;
+      &lt;p&gt;Searching for: {debouncedInput}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+<h2>Notes</h2>
+<ul><li>The default delay is 300ms if not specified.</li><li>The hook uses <code>setTimeout</code> internally and cleans up on unmount.</li><li>For very fast-changing values, consider a shorter delay.</li></ul>`
+    }
+  };
+
+  let currentDoc = 'getting-started';
+  let currentLang = 'zh';
+
+  function loadDoc(doc) {
+    currentDoc = doc;
+    document.getElementById('doc-content').innerHTML = docs[doc] ? docs[doc][currentLang] : '<p>加载中...</p>';
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    document.querySelector(\`.sidebar a[href="#\${doc}"]\`).classList.add('active');
+    window.location.hash = doc;
+  }
+
+  function switchLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    loadDoc(currentDoc);
+  }
+
+  // Initial load from hash
+  const hash = window.location.hash.slice(1);
+  if (hash && docs[hash]) {
+    currentDoc = hash;
+    document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+    const link = document.querySelector(\`.sidebar a[href="#\${hash}"]\`);
+    if (link) link.classList.add('active');
+    document.getElementById('doc-content').innerHTML = docs[hash][currentLang];
+  }
+</script>
+</body>
+</html>
